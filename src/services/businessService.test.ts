@@ -21,4 +21,10 @@ describe('translateServiceError', () => {
       translateServiceError({ message: 'Meteran Akhir harus lebih besar dari Meteran Awal' }),
     ).toBe('Meteran Akhir harus lebih besar dari Meteran Awal');
   });
+
+  it('menerjemahkan error PostgreSQL 42501 permission denied menjadi panduan jelas Bahasa Indonesia', () => {
+    expect(
+      translateServiceError({ code: '42501', message: 'permission denied for table products' }),
+    ).toContain('003_grant_authenticated_permissions.sql');
+  });
 });

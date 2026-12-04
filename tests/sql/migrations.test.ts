@@ -4,6 +4,10 @@ import { resolve } from 'node:path';
 describe('Supabase SQL Migrations & Seed', () => {
   const schemaPath = resolve(process.cwd(), 'supabase/migrations/001_initial_schema_and_rls.sql');
   const rpcPath = resolve(process.cwd(), 'supabase/migrations/002_atomic_rpc_functions.sql');
+  const grantPatchPath = resolve(
+    process.cwd(),
+    'supabase/migrations/003_grant_authenticated_permissions.sql',
+  );
   const seedPath = resolve(process.cwd(), 'supabase/seed.sql');
 
   it('mendefinisikan 8 tabel utama dengan RLS aktif', () => {
@@ -46,5 +50,26 @@ describe('Supabase SQL Migrations & Seed', () => {
     const seed = readFileSync(seedPath, 'utf-8');
     expect(seed).toContain("'Pertashop'");
     expect(seed).toContain("'Toko'");
+  });
+
+  it('memberikan GRANT eksplisit tabel, sequence, dan fungsi RPC ke role authenticated (mencegah error 42501)', () => {
+    const schemaSql = readFileSync(schemaPath, 'utf-8');
+    const rpcSql = readFileSync(rpcPath, 'utf-8');
+
+    expect(schemaSql).toContain('GRANT USAGE ON SCHEMA public TO authenticated;');
+    expect(schemaSql).toContain(
+      'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;',
+    );
+    expect(schemaSql).toContain(
+      'GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;',
+    );
+    expect(rpcSql).toContain('TO authenticated;');
+
+    expect(existsSync(grantPatchPath)).toBe(true);
+    const patchSql = readFileSync(grantPatchPath, 'utf-8');
+    expect(patchSql).toContain(
+      'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;',
+    );
+    expect(patchSql).toContain('GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;');
   });
 });

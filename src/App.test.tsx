@@ -97,4 +97,34 @@ describe('Full App Integration', () => {
     await user.click(screen.getByRole('button', { name: /^Laporan$/i }));
     expect(screen.getByText(/Unduh Laporan Excel/i)).toBeInTheDocument();
   });
+
+  it('tidak menampilkan peringatan palsu Produk belum tersedia saat pemuatan awal gagal (misal error 42501)', async () => {
+    const fakeSession = {
+      access_token: 'tok',
+      refresh_token: 'ref',
+      expires_in: 3600,
+      token_type: 'bearer',
+      user: { id: 'u-1', email: 'ortu@usaha.id' },
+    };
+
+    vi.spyOn(supabase.auth, 'getSession').mockResolvedValue({
+      data: { session: fakeSession },
+      error: null,
+    } as never);
+    vi.spyOn(supabase.auth, 'onAuthStateChange').mockReturnValue({
+      data: { subscription: { id: 'sub-1', callback: vi.fn(), unsubscribe: vi.fn() } },
+    } as never);
+
+    vi.spyOn(businessService, 'fetchAllAppData').mockRejectedValue({
+      code: '42501',
+      message: 'permission denied for table products',
+    });
+
+    render(<App />);
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /003_grant_authenticated_permissions\.sql/i,
+    );
+    expect(screen.queryByText(/Produk BBM Pertashop belum tersedia/i)).not.toBeInTheDocument();
+  });
 });

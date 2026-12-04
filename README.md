@@ -33,6 +33,7 @@ Aplikasi web **Mobile-First PWA** gratis (**Rp0 / Free Tier**) untuk memisahkan 
 2. Buka menu **SQL Editor**, lalu jalankan secara berurutan isi file berikut:
    - `supabase/migrations/001_initial_schema_and_rls.sql`
    - `supabase/migrations/002_atomic_rpc_functions.sql`
+   - `supabase/migrations/003_grant_authenticated_permissions.sql`
    - `supabase/seed.sql` *(opsional untuk data awal cabang & produk)*
 3. Buka **Authentication → Providers → Email**, matikan opsi **Allow new users to sign up** (agar publik tidak bisa mendaftar), lalu tambahkan akun email & kata sandi orang tua melalui **Authentication → Users → Add user**.
 4. Salin **Project URL** dan **anon public key** dari **Project Settings → API**.

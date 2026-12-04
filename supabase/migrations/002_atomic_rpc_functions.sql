@@ -387,3 +387,7 @@ BEGIN
   WHERE id = p_transaction_id;
 END;
 $$;
+
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA public TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT EXECUTE ON FUNCTIONS TO authenticated;

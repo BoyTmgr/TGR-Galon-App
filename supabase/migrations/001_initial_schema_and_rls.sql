@@ -114,6 +114,15 @@ ALTER TABLE transaction_details ENABLE ROW LEVEL SECURITY;
 ALTER TABLE operational_expenses ENABLE ROW LEVEL SECURITY;
 ALTER TABLE stock_adjustments ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS "family_auth_all_branches" ON branches;
+DROP POLICY IF EXISTS "family_auth_all_products" ON products;
+DROP POLICY IF EXISTS "family_auth_all_stock_purchases" ON stock_purchases;
+DROP POLICY IF EXISTS "family_auth_all_shift_logs" ON shift_logs;
+DROP POLICY IF EXISTS "family_auth_all_transactions" ON transactions;
+DROP POLICY IF EXISTS "family_auth_all_transaction_details" ON transaction_details;
+DROP POLICY IF EXISTS "family_auth_all_operational_expenses" ON operational_expenses;
+DROP POLICY IF EXISTS "family_auth_all_stock_adjustments" ON stock_adjustments;
+
 CREATE POLICY "family_auth_all_branches" ON branches FOR ALL TO authenticated USING (true) WITH CHECK (true);
 CREATE POLICY "family_auth_all_products" ON products FOR ALL TO authenticated USING (true) WITH CHECK (true);
 CREATE POLICY "family_auth_all_stock_purchases" ON stock_purchases FOR ALL TO authenticated USING (true) WITH CHECK (true);
@@ -122,3 +131,12 @@ CREATE POLICY "family_auth_all_transactions" ON transactions FOR ALL TO authenti
 CREATE POLICY "family_auth_all_transaction_details" ON transaction_details FOR ALL TO authenticated USING (true) WITH CHECK (true);
 CREATE POLICY "family_auth_all_operational_expenses" ON operational_expenses FOR ALL TO authenticated USING (true) WITH CHECK (true);
 CREATE POLICY "family_auth_all_stock_adjustments" ON stock_adjustments FOR ALL TO authenticated USING (true) WITH CHECK (true);
+
+GRANT USAGE ON SCHEMA public TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO authenticated;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+  GRANT USAGE, SELECT ON SEQUENCES TO authenticated;

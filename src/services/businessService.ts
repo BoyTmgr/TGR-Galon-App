@@ -25,6 +25,10 @@ export function translateServiceError(err: unknown): string {
     return 'Email atau kata sandi salah. Silakan periksa kembali.';
   }
 
+  if (/permission denied for (table|schema|sequence|function)/i.test(rawMessage)) {
+    return 'Izin akses tabel database belum diberikan ke role authenticated. Silakan jalankan file supabase/migrations/003_grant_authenticated_permissions.sql di Supabase SQL Editor lalu klik Muat Ulang.';
+  }
+
   return rawMessage || 'Terjadi kendala teknis. Silakan coba sekali lagi.';
 }
 

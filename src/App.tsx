@@ -92,7 +92,7 @@ function MainApplication() {
         <div className="rounded-2xl bg-white p-6 text-center border border-slate-200 font-bold text-slate-700">
           Mengambil data usaha terbaru...
         </div>
-      ) : (
+      ) : loadError && products.length === 0 ? null : (
         <>
           {activeTab === 'pertashop' && (
             <PertashopPage
