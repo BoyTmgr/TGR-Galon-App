@@ -291,6 +291,7 @@ export function TokoPosPage({ products, onCheckout }: TokoPosPageProps) {
                   setDecimalProduct(p);
                   setDecimalRp('');
                   setDecimalLiters('');
+                  window.scrollTo?.({ top: 0, behavior: 'smooth' });
                 }}
                 className="min-h-[50px] px-4 rounded-xl bg-emerald-700 text-white font-extrabold text-base hover:bg-emerald-800"
               >

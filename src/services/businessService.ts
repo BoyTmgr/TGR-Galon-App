@@ -7,7 +7,7 @@ import {
   SaleCartItemInput,
   ShiftKasbonItemInput,
 } from '../types/database';
-import { ReportTransaction } from '../domain/reports';
+import { ReportTransaction, toLocalDateKey } from '../domain/reports';
 
 export function translateServiceError(err: unknown): string {
   const rawMessage =
@@ -227,7 +227,7 @@ export async function addOperationalExpense(params: {
     expense_name: params.expenseName.trim(),
     amount: params.amount,
     notes: params.notes ?? null,
-    expense_date: params.expenseDate ?? new Date().toISOString().slice(0, 10),
+    expense_date: params.expenseDate ?? toLocalDateKey(new Date().toISOString()),
   });
   return { error: error ? translateServiceError(error) : null };
 }

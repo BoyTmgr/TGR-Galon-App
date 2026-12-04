@@ -91,4 +91,22 @@ describe('StokPage', () => {
       reason: 'Penyusutan penguapan tangki',
     });
   });
+
+  it('menggulir layar ke atas otomatis saat tombol aksi produk diklik agar form langsung terlihat di HP', async () => {
+    const user = userEvent.setup();
+    const scrollSpy = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+
+    render(
+      <StokPage
+        products={sampleProducts}
+        onPurchaseStock={vi.fn()}
+        onSaveProduct={vi.fn()}
+        onAdjustStock={vi.fn()}
+      />,
+    );
+
+    await user.click(screen.getByRole('button', { name: /Kulakan Masuk Gas LPG 3kg/i }));
+    expect(scrollSpy).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+    scrollSpy.mockRestore();
+  });
 });

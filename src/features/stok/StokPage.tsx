@@ -623,6 +623,7 @@ export function StokPage({
                     setPurchaseTarget(p);
                     setAdjustTarget(null);
                     setEditingProduct(null);
+                    window.scrollTo?.({ top: 0, behavior: 'smooth' });
                   }}
                   className="min-h-[44px] px-3.5 rounded-xl bg-blue-700 text-white font-bold text-sm flex items-center gap-1.5"
                 >
@@ -638,6 +639,7 @@ export function StokPage({
                     setAdjustNewStock(String(p.stock));
                     setPurchaseTarget(null);
                     setEditingProduct(null);
+                    window.scrollTo?.({ top: 0, behavior: 'smooth' });
                   }}
                   className="min-h-[44px] px-3.5 rounded-xl bg-amber-100 text-amber-950 font-bold text-sm flex items-center gap-1.5"
                 >
@@ -652,6 +654,7 @@ export function StokPage({
                     setEditingProduct({ ...p });
                     setPurchaseTarget(null);
                     setAdjustTarget(null);
+                    window.scrollTo?.({ top: 0, behavior: 'smooth' });
                   }}
                   className="min-h-[44px] px-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm flex items-center gap-1"
                 >

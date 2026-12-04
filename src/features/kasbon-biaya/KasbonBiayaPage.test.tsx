@@ -58,4 +58,26 @@ describe('KasbonBiayaPage', () => {
       }),
     );
   });
+
+  it('menggunakan tanggal lokal WIB (bukan UTC kemarin) saat buka toko pagi hari sebelum jam 07:00 WIB', async () => {
+    // 2026-12-05 pukul 05:30 WIB = 2026-12-04T22:30:00Z (UTC masih tanggal 4!)
+    vi.setSystemTime(new Date('2026-12-05T05:30:00+07:00'));
+    try {
+      const user = userEvent.setup();
+      render(
+        <KasbonBiayaPage
+          unpaidKasbon={[]}
+          expenses={[]}
+          onSettleKasbon={vi.fn()}
+          onAddExpense={vi.fn()}
+        />,
+      );
+
+      await user.click(screen.getByRole('button', { name: /Pengeluaran Usaha/i }));
+      const dateInput = screen.getByLabelText(/Tanggal Pengeluaran/i) as HTMLInputElement;
+      expect(dateInput.value).toBe('2026-12-05');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
 });

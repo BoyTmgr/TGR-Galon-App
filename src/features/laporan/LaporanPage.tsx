@@ -288,7 +288,7 @@ export function LaporanPage({
       {/* Riwayat Transaksi + Batalkan Struk Salah Ketik */}
       <div className="rounded-2xl bg-white p-4 border border-slate-200 space-y-3">
         <h3 className="text-lg font-extrabold text-slate-900">
-          Riwayat Transaksi ({visibleTransactions.length})
+          Riwayat Transaksi ({visibleTransactions.filter((t) => t.payment_status !== 'BATAL').length} Aktif)
         </h3>
 
         {visibleTransactions.length === 0 ? (

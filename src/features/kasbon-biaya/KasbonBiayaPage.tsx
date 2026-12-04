@@ -2,6 +2,7 @@ import { useState, FormEvent } from 'react';
 import { CheckCircle2, Search } from 'lucide-react';
 import { BranchId, OperationalExpense } from '../../types/database';
 import { formatRupiah } from '../../domain/calculations';
+import { toLocalDateKey } from '../../domain/reports';
 
 export interface UnpaidKasbonItem {
   id: string;
@@ -43,7 +44,7 @@ export function KasbonBiayaPage({
   const [branchId, setBranchId] = useState<BranchId>(2);
   const [expenseName, setExpenseName] = useState('');
   const [amount, setAmount] = useState('');
-  const [expenseDate, setExpenseDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [expenseDate, setExpenseDate] = useState(() => toLocalDateKey(new Date().toISOString()));
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);

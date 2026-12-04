@@ -273,7 +273,7 @@ export function PertashopPage({
                 required
                 value={meterEnd}
                 onChange={(e) => setMeterEnd(e.target.value)}
-                placeholder="Ketik angka akhir dispenser"
+                placeholder="Angka akhir meteran"
                 className="w-full min-h-[54px] rounded-xl border-2 border-blue-400 px-4 text-xl font-bold focus:border-blue-700 focus:outline-none"
               />
             </div>
